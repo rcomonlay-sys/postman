@@ -26,22 +26,21 @@
   <main class="dashboard-page">
     <aside class="dashboard-sidebar">
       <p class="dashboard-label">MY ACCOUNT</p>
-      <button class="dashboard-tab active" type="button">Overview</button>
-      <button class="dashboard-tab" type="button">My orders</button>
-      <button class="dashboard-tab" type="button">Saved items</button>
-      <button class="dashboard-tab" type="button">Account details</button>
+      <button class="dashboard-tab active" type="button" data-dashboard-tab="overview">Overview</button>
+      <button class="dashboard-tab" type="button" data-dashboard-tab="orders">My orders</button>
+      <button class="dashboard-tab" type="button" data-my-account="true">My account</button>
+
     </aside>
     <section class="dashboard-content">
-      <div class="dashboard-heading"><div><p>WELCOME BACK</p><h1>Good morning, Alex</h1></div><a class="continue-button" href="index.html">Continue shopping</a></div>
+      <div class="dashboard-heading"><div><p>WELCOME BACK</p><h1>Good day continue to shopping</h1></div><a class="continue-button" href="index.html">Continue shopping</a></div>
       <div class="dashboard-stats">
         <article><p>Cart items</p><strong id="dashboard-cart-count">0</strong><span>Ready to order</span></article>
         <article><p>Cart value</p><strong id="dashboard-cart-total">$0</strong><span>Current subtotal</span></article>
-        <article><p>Saved items</p><strong>8</strong><span>Across 3 collections</span></article>
       </div>
-      <div class="dashboard-panels">
-        <section class="dashboard-panel"><div class="panel-heading"><h2>Recent orders</h2><button type="button">View all</button></div><div class="order-row"><strong>#QC-1048</strong><span>Classic White Sneakers</span><span class="order-status">Delivered</span><strong>$64</strong></div><div class="order-row"><strong>#QC-1029</strong><span>Arched Table Lamp</span><span class="order-status shipped">In transit</span><strong>$72</strong></div></section>
-        <section class="dashboard-panel"><div class="panel-heading"><h2>Account</h2><button type="button">Edit</button></div><div class="account-detail"><span>Alex Morgan</span><span>alex@example.com</span><span>Member since 2024</span></div></section>
-      </div>
+      <section id="dashboard-orders" class="dashboard-panel orders-panel" hidden>
+        <div class="panel-heading"><h2>My orders</h2><a class="continue-button" href="index.html">Continue shopping</a></div>
+        <div id="ordered-products" class="ordered-products"></div>
+      </section>
     </section>
   </main>
 
@@ -75,6 +74,18 @@
         <p id="account-error" class="form-error" aria-live="polite"></p>
         <button class="login-button" type="submit">Create account</button>
       </form>
+    </div>
+  </div>
+
+  <div id="account-menu-modal" class="modal login-modal" aria-hidden="true">
+    <button class="modal-backdrop" type="button" aria-label="Close account menu"></button>
+    <div class="login-card account-menu-card" role="dialog" aria-modal="true" aria-labelledby="account-menu-title">
+      <button id="account-menu-close" class="close-button" type="button" aria-label="Close">&times;</button>
+      <p class="welcome">WELCOME TO QUICK CART</p>
+      <h2 id="account-menu-title">Good day! Welcome to Quick Cart.</h2>
+      <p id="account-menu-email" class="subtext">Thank you for shopping and have a nice day.</p>
+      <button id="continue-shopping-button" class="login-button" type="button">Continue shopping</button>
+      <button id="logout-button" class="google-button account-logout-button" type="button">Logout</button>
     </div>
   </div>
 

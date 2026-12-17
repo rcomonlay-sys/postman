@@ -8,17 +8,60 @@ const cartCount = document.querySelector("#cart-count");
 const cartTotal = document.querySelector("#cart-total");
 let activeProduct = null;
 let cart = JSON.parse(localStorage.getItem("quickcart-cart") || "[]");
+const USD_TO_PHP = 2;
+
+function formatPHP(usdAmount) {
+  const pesoAmount = usdAmount * USD_TO_PHP;
+  return new Intl.NumberFormat("en-PH", {
+    style: "currency",
+    currency: "PHP",
+    maximumFractionDigits: 0
+  }).format(pesoAmount);
+}
+
+function formatExistingPrices() {
+  document.querySelectorAll(".product-info strong").forEach((price) => {
+    const card = price.closest(".product-card");
+    if (card?.dataset.name === "Laptop") {
+      price.textContent = "₱5,798";
+      return;
+    }
+    const usdAmount = Number(price.textContent.replace(/[^0-9.]/g, ""));
+    if (usdAmount) price.textContent = formatPHP(usdAmount);
+  });
+  document.querySelectorAll(".order-row strong").forEach((price) => {
+    const value = price.textContent.trim();
+    if (/^\$/.test(value)) {
+      price.textContent = formatPHP(Number(value.replace(/[^0-9.]/g, "")));
+    }
+  });
+}
+
+formatExistingPrices();
+
+let selectedCategory = "All";
+
+function filterProducts() {
+  const searchText = document.querySelector("#product-search")?.value.trim().toLowerCase() || "";
+  document.querySelectorAll(".product-card").forEach((card) => {
+    const matchesCategory = selectedCategory === "All" || card.dataset.category === selectedCategory;
+    const name = card.dataset.name.toLowerCase();
+    const category = card.dataset.category.toLowerCase();
+    const matchesSearch = !searchText || name.includes(searchText) || category.includes(searchText);
+    card.classList.toggle("hidden", !matchesCategory || !matchesSearch);
+  });
+}
 
 document.querySelectorAll(".category-filter").forEach((button) => {
   button.addEventListener("click", () => {
-    const selectedCategory = button.dataset.category;
+    selectedCategory = button.dataset.category;
     document.querySelectorAll(".category-filter").forEach((filter) => filter.classList.remove("active"));
     button.classList.add("active");
-    document.querySelectorAll(".product-card").forEach((card) => {
-      card.classList.toggle("hidden", selectedCategory !== "All" && card.dataset.category !== selectedCategory);
-    });
+    filterProducts();
   });
 });
+
+document.querySelector("#product-search")?.addEventListener("input", filterProducts);
 
 function showToast(message) {
   toast.textContent = message;
@@ -46,7 +89,11 @@ document.querySelectorAll(".product-open").forEach((button) => {
     document.querySelector("#modal-image").alt = activeProduct.name;
     document.querySelector("#modal-category").textContent = activeProduct.category;
     document.querySelector("#modal-name").textContent = activeProduct.name;
-    document.querySelector("#modal-price").textContent = `$${activeProduct.price}`;
+    document.querySelector("#modal-price").textContent = formatPHP(activeProduct.price);
+    const modalNikeLogo = document.querySelector("#modal-nike-logo");
+    modalNikeLogo.hidden = activeProduct.name !== "Nike T-shirt";
+    modalNikeLogo.style.opacity = "1";
+    modalNikeLogo.style.visibility = "visible";
     openModal(productModal);
   });
 });
@@ -59,20 +106,20 @@ document.querySelector("#modal-add")?.addEventListener("click", () => {
   localStorage.setItem("quickcart-cart", JSON.stringify(cart));
   renderCart();
   closeModal(productModal);
-  showToast(`${activeProduct.name} added to cart`);
+  showToast(`${activeProduct.name} is on your cart`);
 });
 
 function renderCart() {
   const total = cart.reduce((sum, item) => sum + item.price, 0);
   cartCount.textContent = cart.length;
-  cartTotal.textContent = `$${total}`;
+  cartTotal.textContent = formatPHP(total);
   if (document.querySelector("#dashboard-cart-count")) document.querySelector("#dashboard-cart-count").textContent = cart.length;
-  if (document.querySelector("#dashboard-cart-total")) document.querySelector("#dashboard-cart-total").textContent = `$${total}`;
+  if (document.querySelector("#dashboard-cart-total")) document.querySelector("#dashboard-cart-total").textContent = formatPHP(total);
   if (!cart.length) {
     cartItems.innerHTML = '<p class="empty-cart">Your cart is empty.</p>';
     return;
   }
-  cartItems.innerHTML = cart.map((item, index) => `<div class="cart-line"><img src="${item.image}" alt="${item.name}"><div><h3>${item.name}</h3><p>$${item.price}</p></div><button type="button" data-remove="${index}" aria-label="Remove ${item.name}">&times;</button></div>`).join("");
+  cartItems.innerHTML = cart.map((item, index) => `<div class="cart-line"><img src="${item.image}" alt="${item.name}"><div><h3>${item.name}</h3><p>${formatPHP(item.price)}</p></div><button type="button" data-remove="${index}" aria-label="Remove ${item.name}">&times;</button></div>`).join("");
   cartItems.querySelectorAll("[data-remove]").forEach((button) => button.addEventListener("click", () => {
     cart.splice(Number(button.dataset.remove), 1);
     localStorage.setItem("quickcart-cart", JSON.stringify(cart));
@@ -83,7 +130,86 @@ function renderCart() {
 document.querySelector("#cart-button").addEventListener("click", () => { cartDrawer.classList.add("open"); cartDrawer.setAttribute("aria-hidden", "false"); });
 document.querySelector("#cart-close").addEventListener("click", () => { cartDrawer.classList.remove("open"); cartDrawer.setAttribute("aria-hidden", "true"); });
 
+document.querySelector(".drawer-footer button")?.addEventListener("click", () => {
+  if (!cart.length) {
+    showToast("Your cart is empty");
+    return;
+  }
+
+  const existingOrders = JSON.parse(localStorage.getItem("quickcart-orders") || "[]");
+  localStorage.setItem("quickcart-orders", JSON.stringify([...existingOrders, ...cart]));
+  cart = [];
+  localStorage.setItem("quickcart-cart", JSON.stringify(cart));
+  renderCart();
+  renderOrderedProducts();
+  cartDrawer.classList.remove("open");
+  cartDrawer.setAttribute("aria-hidden", "true");
+  showToast("Thank you for your order! Your order is now ready for delivery");
+});
+
 renderCart();
+
+const dashboardTabs = document.querySelectorAll("[data-dashboard-tab]");
+const dashboardOverview = document.querySelector("#dashboard-overview");
+const dashboardOrders = document.querySelector("#dashboard-orders");
+const orderedProducts = document.querySelector("#ordered-products");
+
+function renderOrderedProducts() {
+  if (!orderedProducts) return;
+  const orders = JSON.parse(localStorage.getItem("quickcart-orders") || "[]");
+  if (!orders.length) {
+    orderedProducts.innerHTML = '<p class="empty-cart">You have no orders yet.</p>';
+    return;
+  }
+  orderedProducts.innerHTML = orders.map((item, index) => `
+    <div class="ordered-row">
+      <img src="${item.image}" alt="${item.name}">
+      <div><strong>#QC-${String(index + 1050).padStart(4, "0")}</strong><h3>${item.name}</h3><p>Qty: 1</p></div>
+      <span class="order-status shipped">Processing</span>
+      <strong>${formatPHP(item.price)}</strong>
+    </div>`).join("");
+}
+
+function showDashboardTab(tabName) {
+  document.querySelectorAll(".dashboard-tab").forEach((tab) => tab.classList.toggle("active", tab.dataset.dashboardTab === tabName));
+  if (dashboardOverview) dashboardOverview.hidden = tabName !== "overview";
+  if (dashboardOrders) dashboardOrders.hidden = tabName !== "orders";
+  if (tabName === "orders") renderOrderedProducts();
+}
+
+dashboardTabs.forEach((tab) => {
+  tab.addEventListener("click", () => showDashboardTab(tab.dataset.dashboardTab));
+});
+
+const accountMenuModal = document.querySelector("#account-menu-modal");
+
+document.querySelector("[data-my-account]")?.addEventListener("click", (event) => {
+  event.currentTarget.classList.add("active");
+  document.querySelectorAll(".dashboard-tab").forEach((tab) => {
+    if (tab !== event.currentTarget) tab.classList.remove("active");
+  });
+  const account = JSON.parse(localStorage.getItem("quickcart-account") || "null");
+  document.querySelector("#account-menu-email").textContent = "Thank you for shopping and have a nice day.";
+  openModal(accountMenuModal);
+});
+
+document.querySelector("#account-menu-close")?.addEventListener("click", () => closeModal(accountMenuModal));
+accountMenuModal?.querySelector(".modal-backdrop")?.addEventListener("click", () => closeModal(accountMenuModal));
+
+document.querySelector("#continue-shopping-button")?.addEventListener("click", () => {
+  closeModal(accountMenuModal);
+  window.location.href = "index.html#featured";
+});
+
+document.querySelector("#logout-button")?.addEventListener("click", () => {
+  closeModal(accountMenuModal);
+  localStorage.removeItem("quickcart-account");
+  showToast("You have been logged out");
+});
+
+document.querySelector("[data-open-orders]")?.addEventListener("click", () => showDashboardTab("orders"));
+
+renderOrderedProducts();
 
 document.querySelector("#sign-in-button").addEventListener("click", () => openModal(loginModal));
 document.querySelector("#login-close").addEventListener("click", () => closeModal(loginModal));
@@ -133,13 +259,25 @@ document.querySelector("#login-form")?.addEventListener("submit", (event) => {
   const password = document.querySelector("#password").value;
   const account = JSON.parse(localStorage.getItem("quickcart-account") || "null");
 
-  if (account && (email !== account.email || password !== account.password)) {
+  if (!account) {
+    showToast("Create an account first. This Gmail or email has not been registered.");
+    return;
+  }
+
+  if (email !== account.email || password !== account.password) {
     showToast("Email or password is incorrect");
     return;
   }
 
   closeModal(loginModal);
-  showToast(account ? `Welcome back, ${account.name}` : "Signed in successfully");
+  showToast("Signed in successfully. Choose a product you like.");
+  window.setTimeout(() => {
+    if (window.location.pathname.endsWith("dashboard.html")) {
+      window.location.href = "index.html#featured";
+    } else {
+      document.querySelector("#featured")?.scrollIntoView({ behavior: "smooth" });
+    }
+  }, 900);
 });
 
 document.addEventListener("keydown", (event) => {
@@ -147,6 +285,7 @@ document.addEventListener("keydown", (event) => {
     closeModal(productModal);
     closeModal(loginModal);
     closeModal(createAccountModal);
+    closeModal(accountMenuModal);
     cartDrawer.classList.remove("open");
   }
 });
