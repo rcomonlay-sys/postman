@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick Cart - Shop everyday essentials</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Quick Cart home"><span class="brand-mark">C</span><span>Quick Cart</span></a>
+    <nav class="top-actions" aria-label="Shop navigation">
+      <a href="#featured">New arrivals</a>
+      <a href="#featured">Collections</a>
+      <a id="shop-button" class="nav-button active" href="index.html">Shop</a>
+      <a id="dashboard-button" class="nav-button" href="dashboard.html">Dashboard</a>
+      <button id="sign-in-button" class="sign-in-button" type="button">Sign in</button>
+      <button id="cart-button" class="cart-button" type="button" aria-label="Open shopping cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 7H6.2M10 20a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm8 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>
+        <span id="cart-count">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <div id="shop-view">
+    <section class="storefront-hero">
+      <div class="hero-copy">
+        <p class="eyebrow">THE DAILY EDIT</p>
+        <h1>Everyday finds,<br>little joys.</h1>
+        <p>Thoughtful picks for your home, style, and everything in between.</p>
+        <a class="shop-button" href="#featured">Shop the edit <span aria-hidden="true">&#8594;</span></a>
+      </div>
+    </section>
+
+    <section id="featured" class="featured-section">
+      <div class="section-heading"><p>CURATED FOR YOU</p><h2>Shop by where you use it</h2></div>
+      <div class="category-filters" aria-label="Filter products by usage">
+        <button class="category-filter active" type="button" data-category="All">All</button>
+        <button class="category-filter" type="button" data-category="Home">Home</button>
+        <button class="category-filter" type="button" data-category="Fashion">Fashion</button>
+        <button class="category-filter" type="button" data-category="Technology">Technology</button>
+        <button class="category-filter" type="button" data-category="Kitchen">Kitchen</button>
+
+      </div>
+      <div class="product-grid">
+        <article class="product-card" data-category="Home" data-name="Arched Table Lamp" data-price="72" data-image="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=85">
+          <button class="product-open" type="button" aria-label="View Arched Table Lamp"><img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=85" alt="Modern table lamp"><span>View item</span></button>
+          <div class="product-info"><div><h3>Arched Table Lamp</h3><p>Home</p></div><strong>$72</strong></div>
+        </article>
+
+        <article class="product-card" data-category="Home" data-name="Soft Woven Throw" data-price="44" data-image="https://images.unsplash.com/photo-1583845112203-29329902332e?auto=format&fit=crop&w=900&q=85">
+          <button class="product-open" type="button" aria-label="View Soft Woven Throw"><img src="https://images.unsplash.com/photo-1583845112203-29329902332e?auto=format&fit=crop&w=900&q=85" alt="Soft woven throw blanket"><span>View item</span></button>
+          <div class="product-info"><div><h3>Soft Woven Throw</h3><p>Home</p></div><strong>$44</strong></div>
+        </article>
+
+        <article class="product-card" data-category="Home" data-name="Minimal Wall Clock" data-price="52" data-image="https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?auto=format&fit=crop&w=900&q=85">
+          <button class="product-open" type="button" aria-label="View Minimal Wall Clock"><img src="https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?auto=format&fit=crop&w=900&q=85" alt="Minimal wall clock"><span>View item</span></button>
+          <div class="product-info"><div><h3>Minimal Wall Clock</h3><p>Home</p></div><strong>$52</strong></div>
+        </article>
+
+        <article class="product-card" data-category="Home" data-name="Full Length Mirror" data-price="138" data-image="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=900&q=85">
+          <button class="product-open" type="button" aria-label="View Full Length Mirror"><img src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=900&q=85" alt="Full length home mirror"><span>View item</span></button>
+          <div class="product-info"><div><h3>Full Length Mirror</h3><p>Home</p></div><strong>$138</strong></div>
+        </article>
+
+        <article class="product-card" data-category="Home" data-name="Ceramic Vase" data-price="32" data-image="https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?auto=format&fit=crop&w=900&q=85">
+          <button class="product-open" type="button" aria-label="View Ceramic Vase"><img src="https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?auto=format&fit=crop&w=900&q=85" alt="Ceramic vase"><span>View item</span></button>
+          <div class="product-info"><div><h3>Ceramic Vase</h3><p>Home</p></div><strong>$32</strong></div>
+        </article>
+
+        <article class="product-card" data-category="Home" data-name="Woven Storage Basket" data-price="46" data-image="https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=900&q=85">
+          <button class="product-open" type="button" aria-label="View Woven Storage Basket"><img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=900&q=85" alt="Woven storage basket"><span>View item</span></button>
+          <div class="product-info"><div><h3>Woven Storage Basket</h3><p>Home</p></div><strong>$46</strong></div>
+        </article>
+
+        <article class="product-card" data-category="Fashion" data-name="Classic White Sneakers" data-price="64" data-image="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=85">
+          <button class="product-open" type="button" aria-label="View Classic White Sneakers"><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=85" alt="White everyday sneakers"><span>View item</span></button>
+          <div class="product-info"><div><h3>Classic White Sneakers</h3><p>Footwear</p></div><strong>$64</strong></div>
+        </article>
+
+        <article class="product-card" data-category="Fashion" data-name="Classic Denim Jacket" data-price="92" data-image="https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=900&q=85">
+          <button class="product-open" type="button" aria-label="View Classic Denim Jacket"><img src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=900&q=85" alt="Classic denim jacket"><span>View item</span></button>
+          <div class="product-info"><div><h3>Classic Denim Jacket</h3><p>Fashion</p></div><strong>$92</strong></div>
+        </article>
+
+        <article class="product-card" data-category="Fashion" data-name="Classic Sunglasses" data-price="38" data-image="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=85">
+          <button class="product-open" type="button" aria-label="View Classic Sunglasses"><img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=85" alt="Classic sunglasses"><span>View item</span></button>
+          <div class="product-info"><div><h3>Classic Sunglasses</h3><p>Fashion</p></div><strong>$38</strong></div>
+        </article>
+
+        <article class="product-card" data-category="Fashion" data-name="Leather Crossbody Bag" data-price="78" data-image="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85">
+          <button class="product-open" type="button" aria-label="View Leather Crossbody Bag"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85" alt="Leather crossbody bag"><span>View item</span></button>
+          <div class="product-info"><div><h3>Leather Crossbody Bag</h3><p>Fashion</p></div><strong>$78</strong></div>
+        </article>
+
+        <article class="product-card" data-category="Fashion" data-name="Minimal Leather Belt" data-price="34" data-image="https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=900&q=85">
+          <button class="product-open" type="button" aria-label="View Minimal Leather Belt"><img src="https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=900&q=85" alt="Minimal leather belt"><span>View item</span></button>
+          <div class="product-info"><div><h3>Minimal Leather Belt</h3><p>Fashion</p></div><strong>$34</strong></div>
+        </article>
+
+        <article class="product-card" data-category="Technology" data-name="Portable Bluetooth Speaker" data-price="39" data-image="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=85">
+          <button class="product-open" type="button" aria-label="View Portable Bluetooth Speaker"><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=85" alt="Portable speaker"><span>View item</span></button>
+          <div class="product-info"><div><h3>Portable Bluetooth Speaker</h3><p>Technology</p></div><strong>$39</strong></div>
+        </article>
+
+        <article class="product-card" data-category="Home" data-name="Linen Lounge Chair" data-price="185" data-image="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=900&q=85">
+          <button class="product-open" type="button" aria-label="View Linen Lounge Chair"><img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=900&q=85" alt="Linen lounge chair"><span>View item</span></button>
+          <div class="product-info"><div><h3>Linen Lounge Chair</h3><p>Furniture</p></div><strong>$185</strong></div>
+        </article>
+
+        <article class="product-card" data-category="Kitchen" data-name="Stoneware Dinner Set" data-price="58" data-image="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=900&q=85">
+          <button class="product-open" type="button" aria-label="View Stoneware Dinner Set"><img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=900&q=85" alt="Stoneware dinner set"><span>View item</span></button>
+          <div class="product-info"><div><h3>Stoneware Dinner Set</h3><p>Kitchen</p></div><strong>$58</strong></div>
+        </article>
+
+        <article class="product-card" data-category="Kitchen" data-name="Kitchen Knife Set" data-price="68" data-image="https://images.unsplash.com/photo-1593618998160-e34014e67546?auto=format&fit=crop&w=900&q=85">
+          <button class="product-open" type="button" aria-label="View Kitchen Knife Set"><img src="https://images.unsplash.com/photo-1593618998160-e34014e67546?auto=format&fit=crop&w=900&q=85" alt="Kitchen knife set on a cutting board"><span>View item</span></button>
+          <div class="product-info"><div><h3>Kitchen Knife Set</h3><p>Kitchen</p></div><strong>$68</strong></div>
+        </article>
+
+        <article class="product-card" data-category="Kitchen" data-name="Stainless Steel Kettle" data-price="42" data-image="https://images.unsplash.com/photo-1594213114663-d94db9b17125?auto=format&fit=crop&w=900&q=85">
+          <button class="product-open" type="button" aria-label="View Stainless Steel Kettle"><img src="https://images.unsplash.com/photo-1594213114663-d94db9b17125?auto=format&fit=crop&w=900&q=85" alt="Stainless steel kettle"><span>View item</span></button>
+          <div class="product-info"><div><h3>Stainless Steel Kettle</h3><p>Kitchen</p></div><strong>$42</strong></div>
+        </article>
+
+        <article class="product-card" data-category="Kitchen" data-name="Countertop Blender" data-price="76" data-image="https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=900&q=85">
+          <button class="product-open" type="button" aria-label="View Countertop Blender"><img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=900&q=85" alt="Countertop blender"><span>View item</span></button>
+          <div class="product-info"><div><h3>Countertop Blender</h3><p>Kitchen</p></div><strong>$76</strong></div>
+        </article>
+
+        <article class="product-card" data-category="Kitchen" data-name="Coffee Maker" data-price="94" data-image="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85">
+          <button class="product-open" type="button" aria-label="View Coffee Maker"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85" alt="Coffee maker"><span>View item</span></button>
+          <div class="product-info"><div><h3>Coffee Maker</h3><p>Kitchen</p></div><strong>$94</strong></div>
+        </article>
+
+        <article class="product-card" data-category="Kitchen" data-name="Bread Storage Box" data-price="36" data-image="https://media.istockphoto.com/id/180720301/photo/bread-box.webp?s=612x612&w=is&k=20&c=msTIQ0qtSg2S0AqlU0dwCsUhq1ILVrVFmkOAxui18Q0=">
+          <button class="product-open" type="button" aria-label="View Bread Storage Box"><img src="https://media.istockphoto.com/id/180720301/photo/bread-box.webp?s=612x612&w=is&k=20&c=msTIQ0qtSg2S0AqlU0dwCsUhq1ILVrVFmkOAxui18Q0=" alt="Bread bin on the kitchen bench"><span>View item</span></button>
+          <div class="product-info"><div><h3>Bread Storage Box</h3><p>Kitchen</p></div><strong>$36</strong></div>
+        </article>
+
+        <article class="product-card" data-category="Home" data-name="Desk Plant" data-price="26" data-image="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=900&q=85">
+          <button class="product-open" type="button" aria-label="View Desk Plant"><img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=900&q=85" alt="Small desk plant"><span>View item</span></button>
+          <div class="product-info"><div><h3>Desk Plant</h3><p>Home</p></div><strong>$26</strong></div>
+        </article>
+
+        <article class="product-card" data-category="Technology" data-name="Wireless Headphones" data-price="89" data-image="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85">
+          <button class="product-open" type="button" aria-label="View Wireless Headphones"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85" alt="Wireless over-ear headphones"><span>View item</span></button>
+          <div class="product-info"><div><h3>Wireless Headphones</h3><p>Technology</p></div><strong>$89</strong></div>
+        </article>
+
+        <article class="product-card" data-category="Technology" data-name="Laptop" data-price="899" data-image="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85">
+          <button class="product-open" type="button" aria-label="View Laptop"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85" alt="Modern laptop"><span>View item</span></button>
+          <div class="product-info"><div><h3>Laptop</h3><p>Technology</p></div><strong>$899</strong></div>
+        </article>
+
+        <article class="product-card" data-category="Technology" data-name="Wireless Keyboard" data-price="54" data-image="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=85">
+          <button class="product-open" type="button" aria-label="View Wireless Keyboard"><img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=85" alt="Wireless computer keyboard"><span>View item</span></button>
+          <div class="product-info"><div><h3>Wireless Keyboard</h3><p>Technology</p></div><strong>$54</strong></div>
+        </article>
+
+        <article class="product-card" data-category="Technology" data-name="Smart Watch" data-price="149" data-image="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85">
+          <button class="product-open" type="button" aria-label="View Smart Watch"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85" alt="Smart watch"><span>View item</span></button>
+          <div class="product-info"><div><h3>Smart Watch</h3><p>Technology</p></div><strong>$149</strong></div>
+        </article>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <div id="product-modal" class="modal" aria-hidden="true">
+    <button class="modal-backdrop" type="button" aria-label="Close product view"></button>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+      <button id="modal-close" class="close-button" type="button" aria-label="Close">&times;</button>
+      <img id="modal-image" src="" alt="">
+      <div class="modal-content"><p id="modal-category">Popular item</p><h2 id="modal-name"></h2><strong id="modal-price"></strong><p id="modal-description">A versatile everyday piece selected for quality, comfort, and easy styling.</p><button id="modal-add" class="add-button" type="button">Add to cart</button></div>
+    </div>
+  </div>
+
+  <aside id="cart-drawer" class="cart-drawer" aria-hidden="true">
+    <div class="drawer-head"><h2>Your cart</h2><button id="cart-close" type="button" aria-label="Close cart">&times;</button></div>
+    <div id="cart-items" class="cart-items"><p class="empty-cart">Your cart is empty.</p></div>
+    <div class="drawer-footer"><div><span>Subtotal</span><strong id="cart-total">$0</strong></div><button type="button">Checkout</button></div>
+  </aside>
+
+  <div id="login-modal" class="modal login-modal" aria-hidden="true">
+    <button class="modal-backdrop" type="button" aria-label="Close sign in"></button>
+    <div class="login-card" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <button id="login-close" class="close-button" type="button" aria-label="Close">&times;</button>
+      <p class="welcome">WELCOME BACK</p><h2 id="login-title">Sign in to Quick Cart</h2><p class="subtext">Enter your details to continue shopping.</p>
+      <form id="login-form">
+        <label for="email">Email address</label><input id="email" type="email" placeholder="name@example.com" required>
+        <div class="label-row"><label for="password">Password</label><a href="#">Forgot password?</a></div>
+        <div class="password-wrap"><input id="password" type="password" placeholder="Enter your password" required minlength="6"><button id="toggle-password" type="button" aria-label="Show password">Show</button></div>
+        <label class="remember"><input type="checkbox"><span>Keep me signed in</span></label>
+        <button class="login-button" type="submit">Sign in</button>
+        <p class="signup">New to Quick Cart? <a id="create-account-link" href="#">Create an account</a></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="create-account-modal" class="modal login-modal" aria-hidden="true">
+    <button class="modal-backdrop" type="button" aria-label="Close account creation"></button>
+    <div class="login-card" role="dialog" aria-modal="true" aria-labelledby="create-account-title">
+      <button id="create-account-close" class="close-button" type="button" aria-label="Close">&times;</button>
+      <p class="welcome">JOIN QUICK CART</p>
+      <h2 id="create-account-title">Create your account</h2>
+      <p class="subtext">Set up an account to start shopping.</p>
+      <form id="create-account-form">
+        <label for="create-name">Full name</label>
+        <input id="create-name" type="text" placeholder="Alex Morgan" autocomplete="name" required>
+        <label for="create-email">Email address</label>
+        <input id="create-email" type="email" placeholder="name@example.com" autocomplete="email" required>
+        <label for="create-password">Password</label>
+        <input id="create-password" type="password" placeholder="At least 6 characters" autocomplete="new-password" minlength="6" required>
+        <label for="confirm-password">Confirm password</label>
+        <input id="confirm-password" type="password" placeholder="Re-enter your password" autocomplete="new-password" minlength="6" required>
+        <p id="account-error" class="form-error" aria-live="polite"></p>
+        <button class="login-button" type="submit">Create account</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

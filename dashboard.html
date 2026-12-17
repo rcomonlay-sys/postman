@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick Cart - Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Quick Cart home"><span class="brand-mark">C</span><span>Quick Cart</span></a>
+    <nav class="top-actions" aria-label="Shop navigation">
+      <a class="nav-button" href="index.html">Shop</a>
+      <a class="nav-button active" href="dashboard.html">Dashboard</a>
+      <button id="sign-in-button" class="sign-in-button" type="button">Sign in</button>
+      <button id="cart-button" class="cart-button" type="button" aria-label="Open shopping cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 7H6.2M10 20a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm8 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>
+        <span id="cart-count">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="dashboard-page">
+    <aside class="dashboard-sidebar">
+      <p class="dashboard-label">MY ACCOUNT</p>
+      <button class="dashboard-tab active" type="button">Overview</button>
+      <button class="dashboard-tab" type="button">My orders</button>
+      <button class="dashboard-tab" type="button">Saved items</button>
+      <button class="dashboard-tab" type="button">Account details</button>
+    </aside>
+    <section class="dashboard-content">
+      <div class="dashboard-heading"><div><p>WELCOME BACK</p><h1>Good morning, Alex</h1></div><a class="continue-button" href="index.html">Continue shopping</a></div>
+      <div class="dashboard-stats">
+        <article><p>Cart items</p><strong id="dashboard-cart-count">0</strong><span>Ready to order</span></article>
+        <article><p>Cart value</p><strong id="dashboard-cart-total">$0</strong><span>Current subtotal</span></article>
+        <article><p>Saved items</p><strong>8</strong><span>Across 3 collections</span></article>
+      </div>
+      <div class="dashboard-panels">
+        <section class="dashboard-panel"><div class="panel-heading"><h2>Recent orders</h2><button type="button">View all</button></div><div class="order-row"><strong>#QC-1048</strong><span>Classic White Sneakers</span><span class="order-status">Delivered</span><strong>$64</strong></div><div class="order-row"><strong>#QC-1029</strong><span>Arched Table Lamp</span><span class="order-status shipped">In transit</span><strong>$72</strong></div></section>
+        <section class="dashboard-panel"><div class="panel-heading"><h2>Account</h2><button type="button">Edit</button></div><div class="account-detail"><span>Alex Morgan</span><span>alex@example.com</span><span>Member since 2024</span></div></section>
+      </div>
+    </section>
+  </main>
+
+  <aside id="cart-drawer" class="cart-drawer" aria-hidden="true">
+    <div class="drawer-head"><h2>Your cart</h2><button id="cart-close" type="button" aria-label="Close cart">&times;</button></div>
+    <div id="cart-items" class="cart-items"><p class="empty-cart">Your cart is empty.</p></div>
+    <div class="drawer-footer"><div><span>Subtotal</span><strong id="cart-total">$0</strong></div><button type="button">Checkout</button></div>
+  </aside>
+
+  <div id="login-modal" class="modal login-modal" aria-hidden="true">
+    <button class="modal-backdrop" type="button" aria-label="Close sign in"></button>
+    <div class="login-card" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <button id="login-close" class="close-button" type="button" aria-label="Close">&times;</button>
+      <p class="welcome">WELCOME BACK</p><h2 id="login-title">Sign in to Quick Cart</h2><p class="subtext">Enter your details to continue shopping.</p>
+      <form id="login-form"><label for="email">Email address</label><input id="email" type="email" placeholder="name@example.com" required><div class="label-row"><label for="password">Password</label><a href="#">Forgot password?</a></div><div class="password-wrap"><input id="password" type="password" placeholder="Enter your password" required minlength="6"><button id="toggle-password" type="button">Show</button></div><button class="login-button" type="submit">Sign in</button><p class="signup">New to Quick Cart? <a id="create-account-link" href="#">Create an account</a></p></form>
+    </div>
+  </div>
+
+  <div id="create-account-modal" class="modal login-modal" aria-hidden="true">
+    <button class="modal-backdrop" type="button" aria-label="Close account creation"></button>
+    <div class="login-card" role="dialog" aria-modal="true" aria-labelledby="create-account-title">
+      <button id="create-account-close" class="close-button" type="button" aria-label="Close">&times;</button>
+      <p class="welcome">JOIN QUICK CART</p>
+      <h2 id="create-account-title">Create your account</h2>
+      <p class="subtext">Set up an account to start shopping.</p>
+      <form id="create-account-form">
+        <label for="create-name">Full name</label><input id="create-name" type="text" placeholder="Alex Morgan" autocomplete="name" required>
+        <label for="create-email">Email address</label><input id="create-email" type="email" placeholder="name@example.com" autocomplete="email" required>
+        <label for="create-password">Password</label><input id="create-password" type="password" placeholder="At least 6 characters" autocomplete="new-password" minlength="6" required>
+        <label for="confirm-password">Confirm password</label><input id="confirm-password" type="password" placeholder="Re-enter your password" autocomplete="new-password" minlength="6" required>
+        <p id="account-error" class="form-error" aria-live="polite"></p>
+        <button class="login-button" type="submit">Create account</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
