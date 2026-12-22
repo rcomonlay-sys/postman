@@ -81,20 +81,14 @@ function closeModal(modal) {
   modal.setAttribute("aria-hidden", "true");
 }
 
-document.querySelectorAll(".product-open").forEach((button) => {
-  button.addEventListener("click", () => {
-    const card = button.closest(".product-card");
-    activeProduct = { name: card.dataset.name, price: Number(card.dataset.price), image: card.dataset.image, category: card.querySelector(".product-info p").textContent };
-    document.querySelector("#modal-image").src = activeProduct.image;
-    document.querySelector("#modal-image").alt = activeProduct.name;
-    document.querySelector("#modal-category").textContent = activeProduct.category;
-    document.querySelector("#modal-name").textContent = activeProduct.name;
-    document.querySelector("#modal-price").textContent = formatPHP(activeProduct.price);
-    const modalNikeLogo = document.querySelector("#modal-nike-logo");
-    modalNikeLogo.hidden = activeProduct.name !== "Nike T-shirt";
-    modalNikeLogo.style.opacity = "1";
-    modalNikeLogo.style.visibility = "visible";
-    openModal(productModal);
+
+document.querySelector("#modal-name").textContent = activeProduct.name;
+document.querySelector("#modal-price").textContent = formatPHP(activeProduct.price);
+const modalNikeLogo = document.querySelector("#modal-nike-logo");
+modalNikeLogo.hidden = activeProduct.name !== "Nike T-shirt";
+modalNikeLogo.style.opacity = "1";
+modalNikeLogo.style.visibility = "visible";
+openModal(productModal);
   });
 });
 

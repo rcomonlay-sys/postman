@@ -118,12 +118,3 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-document.querySelector("#modal-add").addEventListener("click", () => {
-  if (!activeProduct) return;
-
-  cart = [{ ...activeProduct }];
-
-  renderCart();
-  closeModal(productModal);
-  showToast(`${activeProduct.name} added to cart`);
-});
