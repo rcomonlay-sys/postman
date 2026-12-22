@@ -8,7 +8,14 @@ const cartCount = document.querySelector("#cart-count");
 const cartTotal = document.querySelector("#cart-total");
 let activeProduct = null;
 let cart = JSON.parse(localStorage.getItem("quickcart-cart") || "[]");
+const isDashboardPage = window.location.pathname.endsWith("dashboard.html");
+const isLoggedIn = sessionStorage.getItem("quickcart-session") === "active";
+let redirectToDashboardAfterLogin = false;
 const USD_TO_PHP = 2;
+
+if (isDashboardPage && !isLoggedIn) {
+  window.location.replace("index.html");
+}
 
 function formatPHP(usdAmount) {
   const pesoAmount = usdAmount * USD_TO_PHP;
@@ -191,7 +198,7 @@ document.querySelector("[data-my-account]")?.addEventListener("click", (event) =
     if (tab !== event.currentTarget) tab.classList.remove("active");
   });
   const account = JSON.parse(localStorage.getItem("quickcart-account") || "null");
-  document.querySelector("#account-menu-email").textContent = "Thank you for shopping and have a nice day.";
+  document.querySelector("#account-menu-email").textContent = account?.email || "Thank you for shopping and have a nice day.";
   openModal(accountMenuModal);
 });
 
@@ -205,7 +212,13 @@ document.querySelector("#continue-shopping-button")?.addEventListener("click", (
 
 document.querySelector("#logout-button")?.addEventListener("click", () => {
   closeModal(accountMenuModal);
-  localStorage.removeItem("quickcart-account");
+  sessionStorage.removeItem("quickcart-session");
+  const signInButton = document.querySelector("#sign-in-button");
+  if (signInButton) signInButton.textContent = "Sign in";
+  if (isDashboardPage) {
+    window.location.replace("index.html");
+    return;
+  }
   showToast("You have been logged out");
 });
 
@@ -213,7 +226,27 @@ document.querySelector("[data-open-orders]")?.addEventListener("click", () => sh
 
 renderOrderedProducts();
 
-document.querySelector("#sign-in-button").addEventListener("click", () => openModal(loginModal));
+const signInButton = document.querySelector("#sign-in-button");
+if (signInButton && isLoggedIn) signInButton.textContent = "My account";
+signInButton?.addEventListener("click", () => {
+  if (sessionStorage.getItem("quickcart-session") === "active") {
+    const account = JSON.parse(localStorage.getItem("quickcart-account") || "null");
+    document.querySelector("#account-menu-email").textContent = account?.email || "Thank you for shopping and have a nice day.";
+    openModal(accountMenuModal);
+    return;
+  }
+  openModal(loginModal);
+});
+
+document.querySelectorAll('a[href="dashboard.html"]').forEach((link) => {
+  link.addEventListener("click", (event) => {
+    if (sessionStorage.getItem("quickcart-session") === "active") return;
+    event.preventDefault();
+    redirectToDashboardAfterLogin = true;
+    openModal(loginModal);
+  });
+});
+
 document.querySelector("#login-close").addEventListener("click", () => closeModal(loginModal));
 loginModal?.querySelector(".modal-backdrop")?.addEventListener("click", () => closeModal(loginModal));
 
@@ -271,10 +304,16 @@ document.querySelector("#login-form")?.addEventListener("submit", (event) => {
     return;
   }
 
+  sessionStorage.setItem("quickcart-session", "active");
+  if (signInButton) signInButton.textContent = "My account";
   closeModal(loginModal);
   showToast("Signed in successfully. Choose a product you like.");
+  if (redirectToDashboardAfterLogin) {
+    window.location.href = "dashboard.html";
+    return;
+  }
   window.setTimeout(() => {
-    if (window.location.pathname.endsWith("dashboard.html")) {
+    if (isDashboardPage) {
       window.location.href = "index.html#featured";
     } else {
       document.querySelector("#featured")?.scrollIntoView({ behavior: "smooth" });
