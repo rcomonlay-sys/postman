@@ -102,6 +102,8 @@ document.querySelector("#modal-close")?.addEventListener("click", () => closeMod
 productModal?.querySelector(".modal-backdrop")?.addEventListener("click", () => closeModal(productModal));
 
 document.querySelector("#modal-add")?.addEventListener("click", () => {
+  if (!activeProduct) return;
+
   cart.push(activeProduct);
   localStorage.setItem("quickcart-cart", JSON.stringify(cart));
   renderCart();
@@ -288,15 +290,4 @@ document.addEventListener("keydown", (event) => {
     closeModal(accountMenuModal);
     cartDrawer.classList.remove("open");
   }
-});
-
-document.querySelector("#modal-add")?.addEventListener("click", () => {
-  if (!activeProduct) return;
-
-  cart = [{ ...activeProduct }];
-
-  localStorage.setItem("quickcart-cart", JSON.stringify(cart));
-  renderCart();
-  closeModal(productModal);
-  showToast(`${activeProduct.name} is on your cart`);
 });
