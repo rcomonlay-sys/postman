@@ -289,3 +289,14 @@ document.addEventListener("keydown", (event) => {
     cartDrawer.classList.remove("open");
   }
 });
+
+document.querySelector("#modal-add")?.addEventListener("click", () => {
+  if (!activeProduct) return;
+
+  cart = [{ ...activeProduct }];
+
+  localStorage.setItem("quickcart-cart", JSON.stringify(cart));
+  renderCart();
+  closeModal(productModal);
+  showToast(`${activeProduct.name} is on your cart`);
+});
