@@ -111,6 +111,12 @@ productModal?.querySelector(".modal-backdrop")?.addEventListener("click", () => 
 document.querySelector("#modal-add")?.addEventListener("click", () => {
   if (!activeProduct) return;
 
+  if (sessionStorage.getItem("quickcart-session") !== "active") {
+    showToast("Login is required before adding products to your cart.");
+    openModal(loginModal);
+    return;
+  }
+
   cart.push(activeProduct);
   localStorage.setItem("quickcart-cart", JSON.stringify(cart));
   renderCart();
@@ -312,6 +318,7 @@ document.querySelector("#login-form")?.addEventListener("submit", (event) => {
     window.location.href = "dashboard.html";
     return;
   }
+  if (productModal?.classList.contains("open")) return;
   window.setTimeout(() => {
     if (isDashboardPage) {
       window.location.href = "index.html#featured";
