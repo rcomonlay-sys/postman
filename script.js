@@ -327,21 +327,3 @@ document.querySelector(".drawer-footer button")?.addEventListener("click", () =>
   showToast("Proceeding to checkout");
 });
 
-document.querySelector("#login-form")?.addEventListener("submit", (event) => {
-  event.preventDefault();
-
-  const email = document.querySelector("#email")?.value.trim();
-
-  if (!email) return;
-
-  localStorage.setItem("quickCartLoggedIn", "true");
-  localStorage.setItem("quickCartEmail", email);
-
-  closeModal(loginModal);
-
-  if (signInButton) {
-    signInButton.textContent = email;
-  }
-
-  showToast("Signed in successfully");
-});
