@@ -713,6 +713,19 @@ form input:focus {
   font-size: 12px;
 }
 
+.product-info .stock-count,
+.modal-content .stock-count {
+  margin-top: 5px;
+  color: #39734b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.product-info .stock-count.out-of-stock,
+.modal-content .stock-count.out-of-stock {
+  color: #b93232;
+}
+
 .product-info strong {
   font-size: 15px;
 }
@@ -812,6 +825,11 @@ form input:focus {
   color: #fff;
   font-weight: 700;
   cursor: pointer;
+}
+
+.add-button:disabled {
+  background: #999;
+  cursor: not-allowed;
 }
 
 .cart-drawer {

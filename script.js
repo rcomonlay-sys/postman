@@ -8,10 +8,13 @@ const cartCount = document.querySelector("#cart-count");
 const cartTotal = document.querySelector("#cart-total");
 let activeProduct = null;
 let cart = JSON.parse(localStorage.getItem("quickcart-cart") || "[]");
+let inventory = JSON.parse(localStorage.getItem("quickcart-stock") || "{}");
 const isDashboardPage = window.location.pathname.endsWith("dashboard.html");
 const isLoggedIn = sessionStorage.getItem("quickcart-session") === "active";
 let redirectToDashboardAfterLogin = false;
+let checkoutPending = false;
 const USD_TO_PHP = 2;
+const DEFAULT_PRODUCT_STOCK = 20;
 
 if (isDashboardPage && !isLoggedIn) {
   window.location.replace("index.html");
@@ -45,6 +48,46 @@ function formatExistingPrices() {
 }
 
 formatExistingPrices();
+
+function saveInventory() {
+  localStorage.setItem("quickcart-stock", JSON.stringify(inventory));
+}
+
+function renderInventory() {
+  document.querySelectorAll(".product-card").forEach((card) => {
+    const remaining = inventory[card.dataset.name] || 0;
+    let stockLabel = card.querySelector(".stock-count");
+    if (!stockLabel) {
+      stockLabel = document.createElement("p");
+      stockLabel.className = "stock-count";
+      stockLabel.setAttribute("aria-live", "polite");
+      card.querySelector(".product-info > div").append(stockLabel);
+    }
+    stockLabel.textContent = remaining === 1 ? "1 left in stock" : `${remaining} left in stock`;
+    stockLabel.classList.toggle("out-of-stock", remaining === 0);
+  });
+
+  if (activeProduct) {
+    const remaining = inventory[activeProduct.name] || 0;
+    const modalStock = document.querySelector("#modal-stock");
+    if (modalStock) {
+      modalStock.textContent = remaining === 1 ? "1 left in stock" : `${remaining} left in stock`;
+      modalStock.classList.toggle("out-of-stock", remaining === 0);
+    }
+    const addButton = document.querySelector("#modal-add");
+    if (addButton) addButton.disabled = remaining === 0;
+  }
+}
+
+document.querySelectorAll(".product-card").forEach((card) => {
+  const name = card.dataset.name;
+  if (!Object.prototype.hasOwnProperty.call(inventory, name)) {
+    const alreadyInCart = cart.filter((item) => item.name === name).length;
+    inventory[name] = Math.max(0, DEFAULT_PRODUCT_STOCK - alreadyInCart);
+  }
+});
+saveInventory();
+renderInventory();
 
 let selectedCategory = "All";
 
@@ -92,6 +135,7 @@ document.querySelectorAll(".product-open").forEach((button) => {
   button.addEventListener("click", () => {
     const card = button.closest(".product-card");
     activeProduct = { name: card.dataset.name, price: Number(card.dataset.price), image: card.dataset.image, category: card.querySelector(".product-info p").textContent };
+    renderInventory();
     document.querySelector("#modal-image").src = activeProduct.image;
     document.querySelector("#modal-image").alt = activeProduct.name;
     document.querySelector("#modal-category").textContent = activeProduct.category;
@@ -111,14 +155,16 @@ productModal?.querySelector(".modal-backdrop")?.addEventListener("click", () => 
 document.querySelector("#modal-add")?.addEventListener("click", () => {
   if (!activeProduct) return;
 
-  if (sessionStorage.getItem("quickcart-session") !== "active") {
-    showToast("Login is required before adding products to your cart.");
-    openModal(loginModal);
+  if ((inventory[activeProduct.name] || 0) <= 0) {
+    showToast("This item is out of stock");
     return;
   }
 
+  inventory[activeProduct.name] -= 1;
+  saveInventory();
   cart.push(activeProduct);
   localStorage.setItem("quickcart-cart", JSON.stringify(cart));
+  renderInventory();
   renderCart();
   closeModal(productModal);
   showToast(`${activeProduct.name} is on your cart`);
@@ -136,8 +182,11 @@ function renderCart() {
   }
   cartItems.innerHTML = cart.map((item, index) => `<div class="cart-line"><img src="${item.image}" alt="${item.name}"><div><h3>${item.name}</h3><p>${formatPHP(item.price)}</p></div><button type="button" data-remove="${index}" aria-label="Remove ${item.name}">&times;</button></div>`).join("");
   cartItems.querySelectorAll("[data-remove]").forEach((button) => button.addEventListener("click", () => {
-    cart.splice(Number(button.dataset.remove), 1);
+    const [removedItem] = cart.splice(Number(button.dataset.remove), 1);
+    inventory[removedItem.name] = (inventory[removedItem.name] || 0) + 1;
+    saveInventory();
     localStorage.setItem("quickcart-cart", JSON.stringify(cart));
+    renderInventory();
     renderCart();
   }));
 }
@@ -145,7 +194,7 @@ function renderCart() {
 document.querySelector("#cart-button").addEventListener("click", () => { cartDrawer.classList.add("open"); cartDrawer.setAttribute("aria-hidden", "false"); });
 document.querySelector("#cart-close").addEventListener("click", () => { cartDrawer.classList.remove("open"); cartDrawer.setAttribute("aria-hidden", "true"); });
 
-document.querySelector(".drawer-footer button")?.addEventListener("click", () => {
+function completeCheckout() {
   if (!cart.length) {
     showToast("Your cart is empty");
     return;
@@ -160,6 +209,24 @@ document.querySelector(".drawer-footer button")?.addEventListener("click", () =>
   cartDrawer.classList.remove("open");
   cartDrawer.setAttribute("aria-hidden", "true");
   showToast("Thank you for your order! Your order is now ready for delivery");
+}
+
+document.querySelector(".drawer-footer button")?.addEventListener("click", () => {
+  if (!cart.length) {
+    showToast("Your cart is empty");
+    return;
+  }
+
+  if (sessionStorage.getItem("quickcart-session") !== "active") {
+    checkoutPending = true;
+    cartDrawer.classList.remove("open");
+    cartDrawer.setAttribute("aria-hidden", "true");
+    showToast("Sign in to complete your checkout");
+    openModal(loginModal);
+    return;
+  }
+
+  completeCheckout();
 });
 
 renderCart();
@@ -253,8 +320,14 @@ document.querySelectorAll('a[href="dashboard.html"]').forEach((link) => {
   });
 });
 
-document.querySelector("#login-close").addEventListener("click", () => closeModal(loginModal));
-loginModal?.querySelector(".modal-backdrop")?.addEventListener("click", () => closeModal(loginModal));
+document.querySelector("#login-close").addEventListener("click", () => {
+  checkoutPending = false;
+  closeModal(loginModal);
+});
+loginModal?.querySelector(".modal-backdrop")?.addEventListener("click", () => {
+  checkoutPending = false;
+  closeModal(loginModal);
+});
 
 const createAccountModal = document.querySelector("#create-account-modal");
 const createAccountForm = document.querySelector("#create-account-form");
@@ -313,6 +386,11 @@ document.querySelector("#login-form")?.addEventListener("submit", (event) => {
   sessionStorage.setItem("quickcart-session", "active");
   if (signInButton) signInButton.textContent = "My account";
   closeModal(loginModal);
+  if (checkoutPending) {
+    checkoutPending = false;
+    completeCheckout();
+    return;
+  }
   showToast("Signed in successfully. Choose a product you like.");
   if (redirectToDashboardAfterLogin) {
     window.location.href = "dashboard.html";
@@ -330,6 +408,7 @@ document.querySelector("#login-form")?.addEventListener("submit", (event) => {
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
+    checkoutPending = false;
     closeModal(productModal);
     closeModal(loginModal);
     closeModal(createAccountModal);
