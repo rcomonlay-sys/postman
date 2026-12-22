@@ -289,3 +289,59 @@ document.addEventListener("keydown", (event) => {
     cartDrawer.classList.remove("open");
   }
 });
+
+function isLoggedIn() {
+  return localStorage.getItem("quickCartLoggedIn") === "true";
+}
+
+function openLogin() {
+  const loginModal = document.querySelector("#login-modal");
+
+  loginModal?.classList.add("open");
+  loginModal?.setAttribute("aria-hidden", "false");
+
+  document.querySelector("#email")?.focus();
+}
+
+document.querySelector("#modal-add")?.addEventListener("click", () => {
+  if (!isLoggedIn()) {
+    closeModal(productModal);
+    openLogin();
+    showToast("Sign in to add this item to your cart");
+    return;
+  }
+
+  cart.push(activeProduct);
+  renderCart();
+  closeModal(productModal);
+  showToast(`${activeProduct.name} added to cart`);
+});
+
+document.querySelector(".drawer-footer button")?.addEventListener("click", () => {
+  if (!isLoggedIn()) {
+    openLogin();
+    showToast("Sign in to proceed to checkout");
+    return;
+  }
+
+  showToast("Proceeding to checkout");
+});
+
+document.querySelector("#login-form")?.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const email = document.querySelector("#email")?.value.trim();
+
+  if (!email) return;
+
+  localStorage.setItem("quickCartLoggedIn", "true");
+  localStorage.setItem("quickCartEmail", email);
+
+  closeModal(loginModal);
+
+  if (signInButton) {
+    signInButton.textContent = email;
+  }
+
+  showToast("Signed in successfully");
+});
