@@ -81,14 +81,20 @@ function closeModal(modal) {
   modal.setAttribute("aria-hidden", "true");
 }
 
-
-document.querySelector("#modal-name").textContent = activeProduct.name;
-document.querySelector("#modal-price").textContent = formatPHP(activeProduct.price);
-const modalNikeLogo = document.querySelector("#modal-nike-logo");
-modalNikeLogo.hidden = activeProduct.name !== "Nike T-shirt";
-modalNikeLogo.style.opacity = "1";
-modalNikeLogo.style.visibility = "visible";
-openModal(productModal);
+document.querySelectorAll(".product-open").forEach((button) => {
+  button.addEventListener("click", () => {
+    const card = button.closest(".product-card");
+    activeProduct = { name: card.dataset.name, price: Number(card.dataset.price), image: card.dataset.image, category: card.querySelector(".product-info p").textContent };
+    document.querySelector("#modal-image").src = activeProduct.image;
+    document.querySelector("#modal-image").alt = activeProduct.name;
+    document.querySelector("#modal-category").textContent = activeProduct.category;
+    document.querySelector("#modal-name").textContent = activeProduct.name;
+    document.querySelector("#modal-price").textContent = formatPHP(activeProduct.price);
+    const modalNikeLogo = document.querySelector("#modal-nike-logo");
+    modalNikeLogo.hidden = activeProduct.name !== "Nike T-shirt";
+    modalNikeLogo.style.opacity = "1";
+    modalNikeLogo.style.visibility = "visible";
+    openModal(productModal);
   });
 });
 
@@ -283,41 +289,3 @@ document.addEventListener("keydown", (event) => {
     cartDrawer.classList.remove("open");
   }
 });
-
-function isLoggedIn() {
-  return localStorage.getItem("quickCartLoggedIn") === "true";
-}
-
-function openLogin() {
-  const loginModal = document.querySelector("#login-modal");
-
-  loginModal?.classList.add("open");
-  loginModal?.setAttribute("aria-hidden", "false");
-
-  document.querySelector("#email")?.focus();
-}
-
-document.querySelector("#modal-add")?.addEventListener("click", () => {
-  if (!isLoggedIn()) {
-    closeModal(productModal);
-    openLogin();
-    showToast("Sign in to add this item to your cart");
-    return;
-  }
-
-  cart.push(activeProduct);
-  renderCart();
-  closeModal(productModal);
-  showToast(`${activeProduct.name} added to cart`);
-});
-
-document.querySelector(".drawer-footer button")?.addEventListener("click", () => {
-  if (!isLoggedIn()) {
-    openLogin();
-    showToast("Sign in to proceed to checkout");
-    return;
-  }
-
-  showToast("Proceeding to checkout");
-});
-
